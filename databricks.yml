@@ -1,0 +1,50 @@
+bundle:
+  name: knowledge-base
+
+variables:
+  postgres_branch:
+    description: Full Lakebase Postgres branch resource name. Obtain by running `databricks postgres list-branches {project-name}`, select the desired item from the output array and use its .name value. Requires the project resource name.
+  postgres_database:
+    description: Full Lakebase Postgres database resource name. Obtain by running `databricks postgres list-databases {branch-name}`, select the desired item from the output array and use its .name value. Requires the branch resource name.
+
+resources:
+  apps:
+    app:
+      name: "knowledge-base"
+      description: "Markdown notes with tags and an AI assistant that answers from them"
+      source_code_path: ./
+
+      # Start the app automatically on deploy.
+      lifecycle:
+        started: true
+      # Uncomment to enable on behalf of user API scopes. Available scopes: sql, genie, files, model-serving
+      # user_api_scopes:
+      #   - sql
+
+      # The resources which this app has access to.
+      resources:
+        - name: postgres
+          postgres:
+            branch: ${var.postgres_branch}
+            database: ${var.postgres_database}
+            permission: CAN_CONNECT_AND_CREATE
+        - name: chat-model
+          uc_securable:
+            securable_type: MODEL_SERVICE
+            permission: EXECUTE
+            securable_full_name: system.ai.meta-llama-3-3-70b-instruct
+        - name: embedding-model
+          uc_securable:
+            securable_type: MODEL_SERVICE
+            permission: EXECUTE
+            securable_full_name: system.ai.gte-large-en
+
+targets:
+  default:
+    default: true
+    workspace:
+      host: https://dbc-04efc332-14fe.cloud.databricks.com
+
+    variables:
+      postgres_branch: projects/myfirstdatabricksapp/branches/production
+      postgres_database: projects/myfirstdatabricksapp/branches/production/databases/databricks-postgres

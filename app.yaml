@@ -1,0 +1,11 @@
+command: ['npm', 'run', 'start']
+env:
+  - name: LAKEBASE_ENDPOINT
+    valueFrom: postgres
+  - name: CHAT_MODEL
+    valueFrom: chat-model
+  - name: EMBEDDING_MODEL
+    valueFrom: embedding-model
+  # Turns off AppKit's remote development tunnel on the deployed app.
+  - name: DISABLE_REMOTE_SERVING
+    value: 'true'

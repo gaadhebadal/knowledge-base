@@ -1,0 +1,17 @@
+.DS_Store
+node_modules/
+client/dist/
+dist/
+build/
+.env
+.databricks/
+.smoke-test/
+test-results/
+playwright-report/
+
+# Auto-generated types (endpoint-specific, varies per developer)
+shared/appkit-types/serving.d.ts
+
+
+# Databricks' own text, not ours to publish as MIT: https://developers.databricks.com/templates/rag-chat
+RAG_TEMPLATE.md
